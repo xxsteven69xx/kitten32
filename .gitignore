@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+data/
+runs/
+samples/
+*.safetensors
+!kitten32.safetensors
+node_modules/
+portable/kitten32.onnx
+.DS_Store
+Thumbs.db
