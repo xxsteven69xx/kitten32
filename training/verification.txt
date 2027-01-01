@@ -1,0 +1,5 @@
+CPU reload, shapes, distinct images and repeated seed OK
+GPU reload and 16 distinct images OK
+Mean absolute pixel difference from packaged preview 0.0
+Held-out velocity MSE 0.1919233500957489
+No exact or mirrored matches in training split for seed 42

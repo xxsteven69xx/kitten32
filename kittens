@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+here="$(cd -- "$(dirname -- "$0")" && pwd)"
+python_bin=python3
+if [ -x "$here/.venv/bin/python" ]; then python_bin="$here/.venv/bin/python"; fi
+exec "$python_bin" "$here/sample.py" "$@"

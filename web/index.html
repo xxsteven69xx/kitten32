@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitten32 · Local cat generator</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/kitten.css">
+<script defer src="/kitten.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h6m3-5v5l3 2"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2.5 7 6.5 2.5-6.5 2.3L10 22l-2.5-6.2L1 13.5 7.5 11 10 4Zm9-2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(-15 12 12)"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-width="3" d="M8.5 8.5h0M12 12h0m3.5 3.5h0"/></g></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+</svg>
+<header><div class="bar">
+<div class="logo"><img src="/icon.svg" width="42" height="40" alt="">Kitten<span>32</span></div>
+<div class="connection"><i></i><span id="device">Connecting</span></div>
+<button id="history"><svg><use href="#clock"/></svg>History</button>
+</div></header>
+<main>
+<aside>
+<form class="panel" id="controls">
+<img class="mascot" src="/mascot.svg" alt="">
+<h2><svg><use href="#tune"/></svg>Settings</h2>
+<fieldset><legend>Batch size</legend>
+<div class="sizes">
+<label><input type="radio" name="size" value="1"><span>1</span></label>
+<label><input type="radio" name="size" value="4"><span>4</span></label>
+<label><input type="radio" name="size" value="9"><span>9</span></label>
+<label><input type="radio" name="size" value="16" checked><span>16</span></label>
+</div></fieldset>
+<div class="steps"><div class="row"><label for="steps">Denoising steps</label><input type="number" id="stepNum" min="1" max="100" required value="40" aria-label="Number of steps"></div>
+<input type="range" id="steps" min="1" max="100" value="40">
+<div class="row ends"><span>1</span><span>100</span></div></div>
+<div class="seed"><label for="seed">Seed</label><div class="row">
+<input autocomplete="off" id="seed" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" placeholder="Random" title="A number from 0 to 4294967295">
+<button type="button" id="roll" aria-label="Roll a random seed" title="Roll a random seed"><svg><use href="#dice"/></svg></button>
+</div><small>Leave blank for a new seed each time.</small></div>
+<button id="go" class="primary" disabled><svg><use href="#spark"/></svg><span>Generate kittens</span></button>
+</form>
+<div class="spec"><svg><use href="#chip"/></svg>Kitten32 v1<span>·</span>1.12M params<span>·</span>32 × 32</div>
+</aside>
+<section id="result">
+<div class="top"><h1>Your litter</h1><div class="actions">
+<a id="gridSave" class="save" download><svg><use href="#down"/></svg>Grid</a>
+<a id="zip" class="save" download><svg><use href="#down"/></svg>Save all<span class="zip">ZIP</span></a>
+</div></div>
+<div id="grid" class="n16" aria-label="Generated kittens"></div>
+<div class="details"><button id="copySeed" title="Copy seed"><span id="seedValue"></span><svg><use href="#copy"/></svg></button><span id="summary"></span><span id="timing"></span></div>
+</section>
+</main>
+<dialog id="past" aria-labelledby="pastTitle"><div class="row"><h2 id="pastTitle">Litter history</h2><button class="close" aria-label="Close history"><svg><use href="#close"/></svg></button></div><div id="list"></div></dialog>
+<dialog id="detail" aria-labelledby="catTitle"><div class="row"><h2 id="catTitle"></h2><button class="close" aria-label="Close preview"><svg><use href="#close"/></svg></button></div>
+<div id="large"><img alt="Enlarged kitten"><button id="prev" aria-label="Previous kitten"><svg><use href="#left"/></svg></button><button id="next" aria-label="Next kitten"><svg><use href="#left"/></svg></button></div>
+<div class="row downloads"><a id="original" class="save" download><svg><use href="#down"/></svg>32 × 32 PNG</a><a id="upscaled" class="save" download><svg><use href="#down"/></svg>512 × 512 PNG</a></div></dialog>
+<div role="status" aria-live="polite" id="notice" hidden></div>
+</body></html>

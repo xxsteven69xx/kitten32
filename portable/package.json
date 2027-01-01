@@ -1,0 +1,9 @@
+{
+  "name": "kitten32-offline-build",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "fflate": "0.8.2",
+    "onnxruntime-web": "1.22.0"
+  }
+}

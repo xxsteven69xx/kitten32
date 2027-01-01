@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd -- "$(dirname -- "$0")" && pwd)"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+if ! systemctl --user is-active --quiet kitten32.service; then
+  systemd-run --user --unit=kitten32 --description='Kitten32 local image generator' \
+    --collect --working-directory="$here" "$here/.venv/bin/python" -u "$here/web_ui.py"
+fi
+for attempt in {1..60}; do
+  if curl -fs http://127.0.0.1:7832/api/history >/dev/null; then
+    echo 'http://127.0.0.1:7832/'
+    exit 0
+  fi
+  sleep .25
+done
+echo 'Kitten32 did not start. See journalctl --user -u kitten32.service' >&2
+exit 1

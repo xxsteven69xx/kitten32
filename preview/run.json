@@ -1,0 +1,9 @@
+{
+  "model": "Kitten32 v1",
+  "source": "AI-generated image",
+  "seed": 42,
+  "count": 16,
+  "steps": 40,
+  "device": "cuda",
+  "created_utc": "2027-01-01T15:59:05.367895+00:00"
+}

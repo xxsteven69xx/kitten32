@@ -1,0 +1,10 @@
+{
+  "steps": 10000,
+  "batch": 64,
+  "seed": 3201,
+  "train": 5397,
+  "validation": 256,
+  "params": 1123779,
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU"
+}
